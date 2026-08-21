@@ -1,15 +1,17 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router"
-import { Search } from "lucide-react"
+import { LogOut, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
+import { useAuth } from "@/context/AuthContext"
 
 function Header() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [searchTerm, setSearchTerm] = useState(searchParams.get("q") ?? "")
+  const { user, logout } = useAuth()
 
   useEffect(() => {
     setSearchTerm(searchParams.get("q") ?? "")
@@ -19,6 +21,11 @@ function Header() {
     e.preventDefault()
     const trimmed = searchTerm.trim()
     navigate(trimmed ? `/?q=${encodeURIComponent(trimmed)}` : "/")
+  }
+
+  async function handleLogout() {
+    await logout()
+    navigate("/")
   }
 
   return (
@@ -72,6 +79,13 @@ function Header() {
             <span className="sr-only">Search</span>
           </Button>
         </form>
+
+        {user && (
+          <Button variant="ghost" size="icon" className="shrink-0" onClick={handleLogout}>
+            <LogOut />
+            <span className="sr-only">Logout</span>
+          </Button>
+        )}
       </div>
     </header>
   )
