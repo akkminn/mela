@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "react-router"
 
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 import { getRecipes, initialRecipes } from "@/pages/Home/HomeModel"
 import { saveFavourite } from "@/pages/Favourites/FavouritesModel"
 

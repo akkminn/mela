@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react"
 
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 import { loadFavourites, deleteFavourite } from "@/pages/Favourites/FavouritesModel"
 
 function toReadableError(err: unknown, fallback: string): string {

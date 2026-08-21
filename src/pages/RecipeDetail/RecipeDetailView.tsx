@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 import { getRecipeDetail } from "@/pages/Home/HomeModel"
 
 interface Ingredient {

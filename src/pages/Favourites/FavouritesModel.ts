@@ -1,4 +1,4 @@
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 import {
   addFavourite,
   removeFavourite,

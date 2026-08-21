@@ -1,9 +1,5 @@
-import {
-  searchRecipes,
-  searchByFirstLetter,
-  getRecipeById,
-  type Recipe,
-} from "@/services/mealDbService"
+import { searchRecipes, searchByFirstLetter, getRecipeById } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("")
 const RANDOM_LETTER_COUNT = 10

@@ -1,22 +1,6 @@
 // This file will contain all communication with TheMealDB API.
 
-export interface Recipe {
-  idMeal: string
-  strMeal: string
-  strCategory: string
-  strArea: string
-  strInstructions: string
-  strMealThumb: string
-  strTags: string | null
-  strYoutube: string | null
-  strSource: string | null
-  [key: `strIngredient${number}`]: string | null | undefined
-  [key: `strMeasure${number}`]: string | null | undefined
-}
-
-export interface MealDbSearchResponse {
-  meals: Recipe[] | null
-}
+import type { Recipe, MealDbSearchResponse } from "@/types/recipe"
 
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s="
 const SEARCH_BY_LETTER_URL = "https://www.themealdb.com/api/json/v1/1/search.php?f="

@@ -2,7 +2,7 @@ import { initializeApp } from "firebase/app"
 import { getAuth } from "firebase/auth"
 import { getDatabase, get, ref, remove, set } from "firebase/database"
 
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,

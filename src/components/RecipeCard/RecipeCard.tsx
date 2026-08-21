@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react"
 import { Link } from "react-router"
 
-import type { Recipe } from "@/services/mealDbService"
+import type { Recipe } from "@/types/recipe"
 import { Button } from "@/components/ui/button"
 import {
   Card,
