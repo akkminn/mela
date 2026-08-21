@@ -1,4 +1,5 @@
-import { Link, NavLink } from "react-router"
+import { useEffect, useState, type FormEvent } from "react"
+import { Link, NavLink, useNavigate, useSearchParams } from "react-router"
 import { Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -6,6 +7,20 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
 function Header() {
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("q") ?? "")
+
+  useEffect(() => {
+    setSearchTerm(searchParams.get("q") ?? "")
+  }, [searchParams])
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+    const trimmed = searchTerm.trim()
+    navigate(trimmed ? `/?q=${encodeURIComponent(trimmed)}` : "/")
+  }
+
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-4">
@@ -43,10 +58,15 @@ function Header() {
         </nav>
 
         <form
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSubmit}
           className="ml-auto flex w-full max-w-xs items-center gap-2"
         >
-          <Input type="search" placeholder="Search recipes..." />
+          <Input
+            type="search"
+            placeholder="Search recipes..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
           <Button type="submit" size="icon" className="shrink-0">
             <Search />
             <span className="sr-only">Search</span>
