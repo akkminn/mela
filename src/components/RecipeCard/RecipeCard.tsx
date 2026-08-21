@@ -20,7 +20,7 @@ interface RecipeCardProps {
 
 function RecipeCard({ recipe, isFavourite = false, onToggleFavourite }: RecipeCardProps) {
   return (
-    <Card className="group gap-0 overflow-hidden border-t-4 border-t-primary py-0 shadow-sm transition-shadow hover:shadow-md">
+    <Card className="group h-full gap-0 overflow-hidden border-t-4 border-t-primary py-0 shadow-sm transition-shadow hover:shadow-md">
       <Link to={`/recipe/${recipe.idMeal}`} className="block overflow-hidden">
         <img
           src={recipe.strMealThumb}
@@ -31,20 +31,23 @@ function RecipeCard({ recipe, isFavourite = false, onToggleFavourite }: RecipeCa
 
       <div className="border-t border-dashed border-border" />
 
-      <CardHeader className="gap-1.5">
-        <CardTitle className="text-lg leading-tight">
+      <CardHeader className="gap-1.5 pb-4">
+        <CardTitle className="min-w-0 text-lg leading-tight">
           <Link
             to={`/recipe/${recipe.idMeal}`}
-            className="transition-colors hover:text-primary"
+            title={recipe.strMeal}
+            className="block truncate transition-colors hover:text-primary"
           >
             {recipe.strMeal}
           </Link>
         </CardTitle>
-        <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center rounded-full bg-secondary/15 px-2 py-0.5 font-medium tracking-wide text-secondary uppercase">
+        <CardDescription className="flex flex-nowrap items-center gap-2 overflow-hidden text-xs">
+          <span className="inline-flex shrink-0 items-center rounded-full bg-secondary/15 px-2 py-0.5 font-medium tracking-wide text-secondary uppercase">
             {recipe.strCategory}
           </span>
-          <span className="text-muted-foreground">{recipe.strArea}</span>
+          <span className="min-w-0 truncate text-muted-foreground" title={recipe.strArea}>
+            {recipe.strArea}
+          </span>
         </CardDescription>
         <CardAction>
           <Button
