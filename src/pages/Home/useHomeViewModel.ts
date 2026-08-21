@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router"
 
 import type { Recipe } from "@/services/mealDbService"
 import { getRecipes, initialRecipes } from "@/pages/Home/HomeModel"
+import { saveFavourite } from "@/pages/Favourites/FavouritesModel"
 
 function toReadableError(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback
@@ -16,6 +17,8 @@ function useHomeViewModel() {
   const [recipes, setRecipes] = useState<Recipe[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [favouriteError, setFavouriteError] = useState<string | null>(null)
+  const [favouritedIds, setFavouritedIds] = useState<Set<string>>(new Set())
 
   const runSearch = useCallback(async (searchQuery: string) => {
     setLoading(true)
@@ -57,7 +60,29 @@ function useHomeViewModel() {
     void runSearch(query)
   }, [query, runSearch])
 
-  return { query, setQuery, recipes, loading, error, handleSearch }
+  const handleAddFavourite = useCallback(async (recipe: Recipe) => {
+    setFavouriteError(null)
+    try {
+      await saveFavourite(recipe)
+      setFavouritedIds((current) => new Set(current).add(recipe.idMeal))
+    } catch (err) {
+      setFavouriteError(
+        toReadableError(err, "Something went wrong while saving this favourite.")
+      )
+    }
+  }, [])
+
+  return {
+    query,
+    setQuery,
+    recipes,
+    loading,
+    error,
+    handleSearch,
+    favouriteError,
+    favouritedIds,
+    handleAddFavourite,
+  }
 }
 
 export { useHomeViewModel }

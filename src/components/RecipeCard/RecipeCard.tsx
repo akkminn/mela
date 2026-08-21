@@ -10,12 +10,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 interface RecipeCardProps {
   recipe: Recipe
+  isFavourite?: boolean
+  onToggleFavourite?: () => void
 }
 
-function RecipeCard({ recipe }: RecipeCardProps) {
+function RecipeCard({ recipe, isFavourite = false, onToggleFavourite }: RecipeCardProps) {
   return (
     <Card className="gap-0 overflow-hidden py-0">
       <Link to={`/recipe/${recipe.idMeal}`}>
@@ -35,9 +38,16 @@ function RecipeCard({ recipe }: RecipeCardProps) {
           {recipe.strCategory} · {recipe.strArea}
         </CardDescription>
         <CardAction>
-          <Button variant="ghost" size="icon">
-            <Heart />
-            <span className="sr-only">Add to favourites</span>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onToggleFavourite}
+            aria-pressed={isFavourite}
+          >
+            <Heart className={cn(isFavourite && "fill-current text-destructive")} />
+            <span className="sr-only">
+              {isFavourite ? "Remove from favourites" : "Add to favourites"}
+            </span>
           </Button>
         </CardAction>
       </CardHeader>
