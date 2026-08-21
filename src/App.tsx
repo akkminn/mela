@@ -6,6 +6,9 @@ import { FavouritesView } from "@/pages/Favourites/FavouritesView"
 import { RecipeDetailView } from "@/pages/RecipeDetail/RecipeDetailView"
 import { AuthView } from "@/pages/Auth/AuthView"
 import { RequireAuth, RedirectIfAuthenticated } from "@/components/RequireAuth"
+import DialogTestPage from "@/playground/DialogTestPage.tsx";
+import TabsTestPage from "@/playground/TabsTestPage.tsx";
+import DisclosureTestPage from "@/playground/DisclosureTestPage.tsx";
 
 function App() {
   return (
@@ -30,6 +33,24 @@ function App() {
             </RequireAuth>
           }
         />
+        <Route
+          path="/dialog-test"
+          element={
+            <DialogTestPage />
+          }
+          />
+        <Route
+          path="/tabs-test"
+          element={
+            <TabsTestPage />
+          }
+          />
+        <Route
+          path="/disclosure-test"
+          element={
+            <DisclosureTestPage />
+          }
+          />
       </Routes>
     </>
   )
