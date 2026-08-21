@@ -29,14 +29,6 @@ function AuthProvider({ children }: AuthProviderProps) {
     await logoutUser()
   }
 
-  if (authLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-muted-foreground">
-        Loading...
-      </div>
-    )
-  }
-
   return (
     <AuthContext.Provider value={{ user, authLoading, logout }}>
       {children}

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react"
-import { useSearchParams } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 
 import type { Recipe } from "@/types/recipe"
 import { getRecipes, initialRecipes } from "@/pages/Home/HomeModel"
 import { saveFavourite } from "@/pages/Favourites/FavouritesModel"
+import { useAuth } from "@/context/AuthContext"
 
 function toReadableError(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback
@@ -12,6 +13,8 @@ function toReadableError(err: unknown, fallback: string): string {
 function useHomeViewModel() {
   const [searchParams] = useSearchParams()
   const urlQuery = searchParams.get("q") ?? ""
+  const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [query, setQuery] = useState(urlQuery)
   const [recipes, setRecipes] = useState<Recipe[]>([])
@@ -61,6 +64,11 @@ function useHomeViewModel() {
   }, [query, runSearch])
 
   const handleAddFavourite = useCallback(async (recipe: Recipe) => {
+    if (!user) {
+      navigate("/auth")
+      return
+    }
+
     setFavouriteError(null)
     try {
       await saveFavourite(recipe)
@@ -70,7 +78,7 @@ function useHomeViewModel() {
         toReadableError(err, "Something went wrong while saving this favourite.")
       )
     }
-  }, [])
+  }, [user, navigate])
 
   return {
     query,
