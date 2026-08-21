@@ -71,7 +71,7 @@ function useHomeViewModel() {
 
     setFavouriteError(null)
     try {
-      await saveFavourite(recipe)
+      await saveFavourite(user.uid, recipe)
       setFavouritedIds((current) => new Set(current).add(recipe.idMeal))
     } catch (err) {
       setFavouriteError(

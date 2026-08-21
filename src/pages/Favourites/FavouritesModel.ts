@@ -5,16 +5,16 @@ import {
   getFavourites,
 } from "@/services/firebaseService"
 
-async function loadFavourites(): Promise<Recipe[]> {
-  return getFavourites()
+async function loadFavourites(userId: string): Promise<Recipe[]> {
+  return getFavourites(userId)
 }
 
-async function saveFavourite(recipe: Recipe): Promise<void> {
-  return addFavourite(recipe)
+async function saveFavourite(userId: string, recipe: Recipe): Promise<void> {
+  return addFavourite(userId, recipe)
 }
 
-async function deleteFavourite(idMeal: string): Promise<void> {
-  return removeFavourite(idMeal)
+async function deleteFavourite(userId: string, idMeal: string): Promise<void> {
+  return removeFavourite(userId, idMeal)
 }
 
 export { loadFavourites, saveFavourite, deleteFavourite }
