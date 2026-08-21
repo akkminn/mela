@@ -85,33 +85,49 @@ function RecipeDetailView() {
           <img
             src={recipe.strMealThumb}
             alt={recipe.strMeal}
-            className="mt-4 w-full rounded-lg object-cover"
+            className="mt-4 w-full rounded-xl border-t-4 border-t-primary object-cover shadow-sm"
           />
 
-          <h1 className="mt-4 text-2xl font-bold text-foreground">{recipe.strMeal}</h1>
-          <p className="text-muted-foreground">
-            {recipe.strCategory} · {recipe.strArea}
+          <h1 className="mt-4 font-heading text-3xl font-medium text-foreground">
+            {recipe.strMeal}
+          </h1>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+            <span className="inline-flex items-center rounded-full bg-secondary/15 px-2 py-0.5 font-medium tracking-wide text-secondary uppercase">
+              {recipe.strCategory}
+            </span>
+            <span className="text-muted-foreground">{recipe.strArea}</span>
           </p>
 
-          <h2 className="mt-6 text-lg font-semibold text-foreground">Ingredients</h2>
-          <ul className="mt-2 space-y-1">
+          <h2 className="mt-8 font-heading text-xl font-medium text-foreground">
+            Ingredients
+          </h2>
+          <ul className="mt-3 space-y-1.5 border-t border-dashed border-border pt-3">
             {getIngredients(recipe).map(({ ingredient, measure }) => (
-              <li key={ingredient}>
-                {measure ? `${measure} ` : ""}
-                {ingredient}
+              <li key={ingredient} className="flex gap-2">
+                <span aria-hidden="true" className="text-primary">
+                  •
+                </span>
+                <span>
+                  {measure ? `${measure} ` : ""}
+                  {ingredient}
+                </span>
               </li>
             ))}
           </ul>
 
-          <h2 className="mt-6 text-lg font-semibold text-foreground">Instructions</h2>
-          <p className="mt-2 whitespace-pre-line">{recipe.strInstructions}</p>
+          <h2 className="mt-8 font-heading text-xl font-medium text-foreground">
+            Instructions
+          </h2>
+          <p className="mt-3 whitespace-pre-line border-t border-dashed border-border pt-3 leading-relaxed">
+            {recipe.strInstructions}
+          </p>
 
           {recipe.strYoutube && (
             <a
               href={recipe.strYoutube}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-block text-primary underline underline-offset-4"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
             >
               Watch on YouTube
             </a>

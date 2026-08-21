@@ -30,10 +30,10 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-4">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:h-16 sm:flex-nowrap sm:py-0">
         <Link
           to="/"
-          className="text-xl font-bold tracking-tight text-foreground transition-colors hover:text-foreground/80"
+          className="font-heading text-2xl font-medium tracking-tight text-primary transition-colors hover:text-primary/80"
         >
           Mela
         </Link>
@@ -45,7 +45,7 @@ function Header() {
             className={({ isActive }) =>
               cn(
                 "rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                isActive && "bg-muted text-foreground"
+                isActive && "bg-primary/10 font-semibold text-primary hover:bg-primary/10 hover:text-primary"
               )
             }
           >
@@ -56,7 +56,7 @@ function Header() {
             className={({ isActive }) =>
               cn(
                 "rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                isActive && "bg-muted text-foreground"
+                isActive && "bg-primary/10 font-semibold text-primary hover:bg-primary/10 hover:text-primary"
               )
             }
           >
@@ -66,7 +66,7 @@ function Header() {
 
         <form
           onSubmit={handleSubmit}
-          className="ml-auto flex w-full max-w-xs items-center gap-2"
+          className="order-last flex w-full items-center gap-2 sm:order-none sm:ml-auto sm:w-auto sm:max-w-xs"
         >
           <Input
             type="search"
