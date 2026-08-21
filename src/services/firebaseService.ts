@@ -1,4 +1,5 @@
 import { initializeApp } from "firebase/app"
+import { getAuth } from "firebase/auth"
 import { getDatabase, get, ref, remove, set } from "firebase/database"
 
 import type { Recipe } from "@/services/mealDbService"
@@ -15,6 +16,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig)
 const db = getDatabase(app)
+const auth = getAuth(app)
 
 const FAVOURITES_PATH = "favourites"
 
@@ -53,4 +55,4 @@ async function getFavourites(): Promise<Recipe[]> {
   }
 }
 
-export { db, addFavourite, removeFavourite, getFavourites }
+export { db, auth, addFavourite, removeFavourite, getFavourites }
