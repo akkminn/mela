@@ -1,4 +1,9 @@
-import { searchRecipes, searchByFirstLetter, type Recipe } from "@/services/mealDbService"
+import {
+  searchRecipes,
+  searchByFirstLetter,
+  getRecipeById,
+  type Recipe,
+} from "@/services/mealDbService"
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("")
 const RANDOM_LETTER_COUNT = 10
@@ -38,4 +43,14 @@ async function initialRecipes(): Promise<Recipe[]> {
   return shuffle(uniqueByIdMeal).slice(0, INITIAL_RECIPE_COUNT)
 }
 
-export { getRecipes, initialRecipes }
+async function getRecipeDetail(id: string): Promise<Recipe | null> {
+  const trimmed = id.trim()
+
+  if (!trimmed) {
+    throw new Error("A recipe id is required.")
+  }
+
+  return getRecipeById(trimmed)
+}
+
+export { getRecipes, initialRecipes, getRecipeDetail }

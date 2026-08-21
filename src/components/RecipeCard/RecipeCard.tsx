@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react"
+import { Link } from "react-router"
 
 import type { Recipe } from "@/services/mealDbService"
 import { Button } from "@/components/ui/button"
@@ -17,13 +18,19 @@ interface RecipeCardProps {
 function RecipeCard({ recipe }: RecipeCardProps) {
   return (
     <Card className="gap-0 overflow-hidden py-0">
-      <img
-        src={recipe.strMealThumb}
-        alt={recipe.strMeal}
-        className="aspect-square w-full object-cover"
-      />
+      <Link to={`/recipe/${recipe.idMeal}`}>
+        <img
+          src={recipe.strMealThumb}
+          alt={recipe.strMeal}
+          className="aspect-square w-full object-cover"
+        />
+      </Link>
       <CardHeader>
-        <CardTitle>{recipe.strMeal}</CardTitle>
+        <CardTitle>
+          <Link to={`/recipe/${recipe.idMeal}`} className="hover:underline">
+            {recipe.strMeal}
+          </Link>
+        </CardTitle>
         <CardDescription>
           {recipe.strCategory} · {recipe.strArea}
         </CardDescription>

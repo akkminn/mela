@@ -20,6 +20,7 @@ export interface MealDbSearchResponse {
 
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s="
 const SEARCH_BY_LETTER_URL = "https://www.themealdb.com/api/json/v1/1/search.php?f="
+const LOOKUP_URL = "https://www.themealdb.com/api/json/v1/1/lookup.php?i="
 
 async function searchRecipes(query: string): Promise<Recipe[]> {
   const url = `${SEARCH_URL}${encodeURIComponent(query)}`
@@ -61,4 +62,23 @@ async function searchByFirstLetter(letter: string): Promise<Recipe[]> {
   return data.meals ?? []
 }
 
-export { searchRecipes, searchByFirstLetter }
+async function getRecipeById(id: string): Promise<Recipe | null> {
+  const url = `${LOOKUP_URL}${encodeURIComponent(id)}`
+  console.log("[mealDbService] getRecipeById:", url)
+
+  const response = await fetch(url)
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to load recipe "${id}": ${response.status} ${response.statusText}`
+    )
+  }
+
+  const data: MealDbSearchResponse = await response.json()
+  const [recipe] = data.meals ?? []
+  console.log("[mealDbService] getRecipeById result:", recipe ? recipe.strMeal : "not found")
+
+  return recipe ?? null
+}
+
+export { searchRecipes, searchByFirstLetter, getRecipeById }
